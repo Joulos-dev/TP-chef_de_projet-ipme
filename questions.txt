@@ -1,0 +1,179 @@
+// Exercice chef de projet sur le projet de fin d'année de Mathieu //
+
+
+// PROMPT utiliser pour chat GPT
+
+Je fais un tp avec un collègue et je joue le chef de projet d'une petite entreprise de dev qui recoit un client ,
+je doit voir avec lui tout les détails de son "faux" projet web et lui poser les questions pertinentes pour cerner ses besoins et les grandes lignes de son site web ,
+le thème étant la présentation des monument insolite en France , il me faudrait un script de 15 questions pour commencer.
+
+// QUESTIONS :
+
+
+// FOURRE TOUT
+
+Petit site 'familial' > 100 visite max par jour , petit serveur, 6000 euros, 4 mois deadline
+Avoir des comptes avec un compte admin avec validation des posts obligatoire avant d'etre rendu public.
+
+1) Pouvez-vous me décrire en quelques mots l’objectif principal de votre site web sur les monuments insolites en France ?
+
+Afficher les photos des documents a l'architecture insolite, pour le plaisir de partager à but non lucratif.
+
+
+2) Quel est le public cible ? (touristes étrangers, français, passionnés d’histoire, familles, jeunes, etc.)
+
+Public amateur d'architecture, de tourisme , de randonnée..
+Les deux genres , entre 25 et plus.
+
+
+
+3) Quels types de contenus souhaitez-vous mettre en avant ? (textes explicatifs, photos, vidéos, anecdotes, visites virtuelles, etc.)
+
+Photos, Commentaires, histoire(optionnelle), localisation du monument, style d'architecture (baroque , gothique ...)
+
+
+4) Avez-vous déjà une identité visuelle ou une charte graphique à respecter ?
+
+Non pas encore défini, à définir, un style assez sobre plutôt un thème sombre
+
+5) Souhaitez-vous que le site propose une simple consultation des monuments ou bien des fonctionnalités interactives ?
+
+Proposition d'itinéraire des monuments en fonction de sa localisation (en évolution pas forcément au début).
+Moyen de transport alentour, hotel etc...
+Catégorie Urbex à part (sans localisation).
+
+6) Prévoyez-vous une mise à jour régulière du contenu ?
+
+Mise à jour régulière de contenue, admin dans un premiers temps
+
+7 )Quelles langues doivent être disponibles sur le site ? (uniquement français, ou aussi anglais, espagnol, etc.)
+
+Francais et anglais
+
+2) Avez-vous déjà une idée du nombre de pages ou rubriques principales du site ?
+
+Index (avec un fil ) > page de monument (description, localisation, commentaire etc...) > profil utilisateur > profil admin (CRUD),
+ page inscription / connection, footer et header.
+
+
+
+9) Le site doit-il être uniquement informatif ou souhaitez-vous y intégrer des services annexes ?
+
+En evolution oui ,pour devenir lucratif en proposant des réservation avec des offices de tourismes.
+
+10) Quels sont vos critères prioritaires ? (design attractif, rapidité de navigation, simplicité, richesse de contenu, référencement Google…)
+
+sobriété, mise en valeur des photos , simplicité , efficacité .
+
+
+// SECOND ENTRETIEN
+
+1) Gestion des utilisateurs :
+
+Tu as noté "comptes avec validation admin" → Admin , contributeurs (contribue à amener du contenue) ,
+utilisateurs (commentaire et like et suivre des comptes), il peuvent aussi supprimer leur poste.
+
+2) Sécurité / RGPD :
+
+Comment seront gérées les données personnelles ? chiffrement sur mdp et sinon par mail et
+numéro de téléphone en cas de perte de mdp
+
+3) Performances & compatibilité :
+
+site plutot pour écran large , mais également une version téléphone, avec quelques différence d'affichage
+
+4) Partage & réseaux sociaux :
+
+Uniquement instagram
+
+5) Référencement (SEO) :
+
+Référencement sur google , #monument, insolite, architecture ...
+
+Besoin d’un blog ou actualités pour booster le SEO ? non
+
+6) Évolutivité technique :
+
+Préférence pour une techno CMS (WordPress, Drupal) ou un développement sur-mesure ? symfony donc php
+
+Le client veut-il pouvoir gérer lui-même le contenu facilement via un back-office simple ? oui
+
+7) Contenus fournis par qui ?
+
+La base initiale > on peut le lancer presque vide avec quelque contenue ajouter
+avant le lancement puis un système de contributeurs pour faire la data.
+
+
+
+
+// DEBUT DE DEV ET DECOUPE DU TRAVAIL EN TICKET
+
+🔹  Phase 1 – Préparation & setup
+
+Mise en place de l’environnement Symfony + config serveur local (setup, dépendances, repo Git) → 6-10h
+
+Config base de données (schéma initial) (users, monuments, commentaires, rôles) → 8-12h
+
+Setup design system de base (choix thème sombre, CSS/Tailwind ou Bootstrap, templates Twig) → 8-12h
+
+🔹 Phase 2 – Authentification & gestion des comptes
+
+Création du système d’inscription / connexion / logout (formulaires + sécurité Symfony) → 10-14h
+
+Implémentation des rôles (admin, contributeur, utilisateur) → 6-10h
+
+Gestion du profil utilisateur (édition infos, suppression compte) → 8-12h
+
+Récupération de mot de passe (mail + tel) → 10-14h
+
+🔹 Phase 3 – Gestion des contenus
+
+CRUD monuments (admin uniquement au départ) → 12-18h
+
+Validation des posts contributeurs par admin (workflow publication) → 10-16h
+
+Affichage d’une page monument (photo, description, style, localisation, commentaires) → 14-20h
+
+Gestion des médias (upload photo + compression + stockage) → 12-18h
+
+Commentaires + likes sur les monuments → 12-18h
+
+(OPTIONNELLE) Catégorie spéciale Urbex (affichage sans localisation) → 8-12h
+
+🔹 Phase 4 – Navigation & recherche
+
+Page d’accueil (feed des monuments récents/populaires) → 10-14h
+
+Recherche + filtres (par style, localisation, mot-clé) → 12-18h
+
+Carte interactive (Google Maps ou Leaflet) pour localiser monuments → 16-24h
+
+Proposition d’itinéraires (MVP simple : directions Google Maps) → 14-20h
+
+🔹 Phase 5 – Réseaux sociaux & SEO
+
+Partage Instagram (lien de partage / intégration widget) → 6-10h
+
+SEO de base (balises meta, sitemap, optimisation URL) → 10-14h
+
+🔹 Phase 6 – Responsive & compatibilité
+
+Adaptation mobile (responsive design avec différences d’affichage) → 14-20h
+
+Tests navigateurs principaux (Chrome, Firefox, Safari, Edge) → 6-10h
+
+🔹 Phase 7 – Sécurité & RGPD
+
+Hashage des mots de passe (Symfony Security) → 4-6h
+
+Formulaires RGPD (consentement cookies, politique confidentialité) → 8-12h
+
+🔹 Phase 8 – Finalisation & déploiement
+
+Mise en place back-office simple (gestion contenu admin) → 12-16h
+
+Déploiement sur serveur + config HTTPS → 10-14h
+
+Tests finaux (flux utilisateur, validation fonctionnelle) → 12-18h
+
+Documentation utilisateur & technique (mini guide admin) → 8-12h
