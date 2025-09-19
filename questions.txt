@@ -177,3 +177,12 @@ Déploiement sur serveur + config HTTPS → 10-14h
 Tests finaux (flux utilisateur, validation fonctionnelle) → 12-18h
 
 Documentation utilisateur & technique (mini guide admin) → 8-12h
+
+
+//      Estimation globale      //
+
+Fourchette basse : ~260h
+
+Fourchette haute : ~370h
+
+👉 Avec 1 dev full-time (~35h/semaine), ça donne 3 à 4 mois, ce qui colle avec la deadline annoncée.
